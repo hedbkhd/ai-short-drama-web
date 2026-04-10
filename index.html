@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI短剧工坊 - AI Short Drama Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎬</span>
+                    <span class="logo-text">AI短剧工坊</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-tab="home">
+                        <span class="nav-icon">🏠</span>
+                        <span>首页</span>
+                    </button>
+                    <button class="nav-btn" data-tab="create">
+                        <span class="nav-icon">✨</span>
+                        <span>创作</span>
+                    </button>
+                    <button class="nav-btn" data-tab="characters">
+                        <span class="nav-icon">👥</span>
+                        <span>角色</span>
+                    </button>
+                    <button class="nav-btn" data-tab="projects">
+                        <span class="nav-icon">📁</span>
+                        <span>作品</span>
+                    </button>
+                    <button class="nav-btn" data-tab="video">
+                        <span class="nav-icon">🎥</span>
+                        <span>视频</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <section id="home-page" class="page active">
+                <div class="hero-carousel">
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="carousel-track"></div>
+                        <div class="carousel-dots" id="carousel-dots"></div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <h2 class="section-title">类型筛选</h2>
+                    <div class="category-chips" id="category-chips">
+                        <button class="chip active" data-genre="all">全部</button>
+                        <button class="chip" data-genre="romance">💕 爱情</button>
+                        <button class="chip" data-genre="mystery">🔍 悬疑</button>
+                        <button class="chip" data-genre="comedy">😄 喜剧</button>
+                        <button class="chip" data-genre="sciFi">🚀 科幻</button>
+                        <button class="chip" data-genre="historical">🏛️ 古装</button>
+                        <button class="chip" data-genre="drama">🎭 剧情</button>
+                        <button class="chip" data-genre="thriller">⚡ 惊悚</button>
+                    </div>
+                </div>
+
+                <div class="script-section">
+                    <div class="section-header">
+                        <h2 class="section-title">推荐短剧</h2>
+                        <button class="btn-text" onclick="refreshScripts()">查看全部 →</button>
+                    </div>
+                    <div class="script-grid" id="script-grid-home"></div>
+                </div>
+            </section>
+
+            <!-- Create Page -->
+            <section id="create-page" class="page">
+                <div class="create-wizard">
+                    <div class="step-indicators">
+                        <div class="step active" data-step="1">
+                            <span class="step-num">1</span>
+                            <span class="step-label">剧本描述</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="2">
+                            <span class="step-num">2</span>
+                            <span class="step-label">选择配置</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="3">
+                            <span class="step-num">3</span>
+                            <span class="step-label">生成结果</span>
+                        </div>
+                    </div>
+
+                    <div class="step-content active" data-step="1">
+                        <div class="form-group">
+                            <label class="form-label"><span class="label-icon">📝</span>剧本描述</label>
+                            <textarea class="form-textarea" id="script-prompt"
+                                placeholder="描述你的短剧想法... 例如：一个发生在咖啡厅的浪漫爱情故事..."></textarea>
+                        </div>
+                        <button class="btn-primary" onclick="goToStep(2)">下一步 →</button>
+                    </div>
+
+                    <div class="step-content" data-step="2">
+                        <div class="config-grid">
+                            <div class="config-group">
+                                <label class="form-label">类型</label>
+                                <div class="genre-selector" id="genre-selector">
+                                    <button class="genre-btn active" data-genre="romance">💕 爱情</button>
+                                    <button class="genre-btn" data-genre="mystery">🔍 悬疑</button>
+                                    <button class="genre-btn" data-genre="comedy">😄 喜剧</button>
+                                    <button class="genre-btn" data-genre="sciFi">🚀 科幻</button>
+                                    <button class="genre-btn" data-genre="historical">🏛️ 古装</button>
+                                    <button class="genre-btn" data-genre="drama">🎭 剧情</button>
+                                    <button class="genre-btn" data-genre="thriller">⚡ 惊悚</button>
+                                </div>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="form-label">氛围</label>
+                                <div class="mood-selector" id="mood-selector">
+                                    <button class="mood-btn active" data-mood="happy">😊 欢快</button>
+                                    <button class="mood-btn" data-mood="sad">😢 悲伤</button>
+                                    <button class="mood-btn" data-mood="exciting">🔥 激动</button>
+                                    <button class="mood-btn" data-mood="tense">😰 紧张</button>
+                                    <button class="mood-btn" data-mood="romantic">💕 浪漫</button>
+                                    <button class="mood-btn" data-mood="mysterious">🌙 神秘</button>
+                                    <button class="mood-btn" data-mood="humorous">😄 幽默</button>
+                                </div>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="form-label">时长: <span id="duration-value">3分钟</span></label>
+                                <input type="range" class="duration-slider" id="duration-slider" min="60" max="600" value="180" step="30">
+                                <div class="duration-labels"><span>1分钟</span><span>10分钟</span></div>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="form-label">选择角色</label>
+                                <div class="character-selector" id="character-selector"></div>
+                            </div>
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn-secondary" onclick="goToStep(1)">← 上一步</button>
+                            <button class="btn-primary ai-btn" onclick="generateScript()">
+                                <span class="ai-icon">✨</span> AI生成剧本
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="step-content" data-step="3">
+                        <div class="result-container" id="result-container"></div>
+                        <div class="btn-row">
+                            <button class="btn-secondary" onclick="goToStep(2)">← 继续编辑</button>
+                            <button class="btn-primary" onclick="saveScript()">💾 保存剧本</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Characters Page -->
+            <section id="characters-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">角色库</h1>
+                    <button class="btn-primary" onclick="openCharacterModal()"><span>+</span> 创建角色</button>
+                </div>
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="character-search" placeholder="搜索角色..." oninput="searchCharacters()">
+                </div>
+                <div class="characters-grid" id="characters-grid"></div>
+            </section>
+
+            <!-- Projects Page -->
+            <section id="projects-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">我的作品</h1>
+                    <div class="view-toggle">
+                        <button class="toggle-btn active" data-view="grid" onclick="setViewMode('grid')">▦</button>
+                        <button class="toggle-btn" data-view="list" onclick="setViewMode('list')">☰</button>
+                    </div>
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">全部</button>
+                    <button class="filter-tab" data-filter="draft">草稿</button>
+                    <button class="filter-tab" data-filter="editing">编辑中</button>
+                    <button class="filter-tab" data-filter="completed">已完成</button>
+                </div>
+                <div class="projects-container" id="projects-container"></div>
+            </section>
+
+            <!-- Video Production Page -->
+            <section id="video-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">🎬 视频生成</h1>
+                    <button class="btn-primary" onclick="openScriptSelector()">
+                        <span>📜</span> 选择剧本
+                    </button>
+                </div>
+
+                <div id="video-workspace" class="video-workspace">
+                    <div class="video-empty-state">
+                        <div class="empty-icon">🎥</div>
+                        <h3 class="empty-title">选择剧本开始制作</h3>
+                        <p class="empty-text">从你的作品中选择一个剧本，AI将为你生成带配音的短剧视频</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Character Modal -->
+        <div class="modal" id="character-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="character-modal-title">创建角色</h3>
+                    <button class="modal-close" onclick="closeCharacterModal()">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="avatar-edit">
+                        <div class="avatar-preview" id="avatar-preview"><span id="avatar-initial">?</span></div>
+                        <button class="btn-secondary btn-small" onclick="generateCharacter()">✨ AI生成</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">姓名</label>
+                        <input type="text" class="form-input" id="character-name" placeholder="角色姓名">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">描述</label>
+                        <textarea class="form-textarea" id="character-desc" placeholder="描述角色的外貌、性格等..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">声音风格</label>
+                        <div class="style-chips" id="voice-style-chips">
+                            <button class="style-chip" data-value="warm">温暖</button>
+                            <button class="style-chip" data-value="cold">冷淡</button>
+                            <button class="style-chip" data-value="deep">深沉</button>
+                            <button class="style-chip" data-value="high">高亢</button>
+                            <button class="style-chip" data-value="gentle">柔和</button>
+                            <button class="style-chip" data-value="powerful">有力</button>
+                            <button class="style-chip" data-value="mysterious">神秘</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">说话方式</label>
+                        <div class="style-chips" id="speaking-style-chips">
+                            <button class="style-chip" data-value="formal">正式</button>
+                            <button class="style-chip active" data-value="casual">随意</button>
+                            <button class="style-chip" data-value="poetic">诗意</button>
+                            <button class="style-chip" data-value="witty">俏皮</button>
+                            <button class="style-chip" data-value="dramatic">戏剧化</button>
+                            <button class="style-chip" data-value="simple">简洁</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeCharacterModal()">取消</button>
+                    <button class="btn-primary" onclick="saveCharacter()">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Script Modal -->
+        <div class="modal" id="script-modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="script-modal-title">剧本详情</h3>
+                    <button class="modal-close" onclick="closeScriptModal()">×</button>
+                </div>
+                <div class="modal-body" id="script-modal-body"></div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeScriptModal()">关闭</button>
+                    <button class="btn-primary" onclick="produceVideo()">🎬 制作视频</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Script Selector Modal -->
+        <div class="modal" id="script-selector-modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3 class="modal-title">选择剧本制作视频</h3>
+                    <button class="modal-close" onclick="closeScriptSelector()">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="search-bar" style="margin-bottom: 16px;">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" id="video-script-search" placeholder="搜索剧本..." oninput="filterVideoScripts()">
+                    </div>
+                    <div class="script-list" id="video-script-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast">
+            <span class="toast-message" id="toast-message"></span>
+        </div>
+    </div>
+
+    <!-- Video Player Template -->
+    <template id="video-player-template">
+        <div class="video-player-container">
+            <div class="video-preview">
+                <canvas id="video-canvas" width="640" height="360"></canvas>
+                <div class="video-controls">
+                    <button class="video-control-btn" id="play-btn" onclick="togglePlay()">▶️</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="time-display" id="time-display">0:00 / 0:00</span>
+                    <button class="video-control-btn" onclick="toggleMute()">🔊</button>
+                    <div class="volume-slider">
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1" oninput="setVolume(this.value)">
+                    </div>
+                </div>
+            </div>
+            <div class="video-info">
+                <h3 id="video-title">剧本标题</h3>
+                <p id="video-meta">类型 · 时长</p>
+            </div>
+            <div class="video-actions">
+                <button class="btn-primary ai-btn" id="generate-video-btn" onclick="generateVideo()">
+                    <span>🎬</span> 生成视频
+                </button>
+                <button class="btn-secondary" id="download-btn" onclick="downloadVideo()" style="display: none;">
+                    <span>⬇️</span> 下载视频
+                </button>
+            </div>
+            <div class="scene-list" id="video-scene-list"></div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+    <script src="video.js"></script>
+</body>
+</html>
